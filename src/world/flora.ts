@@ -48,7 +48,7 @@ function fieldMesh(geo: THREE.BufferGeometry, o: F) {
       .replace('#include <beginnormal_vertex>', /* glsl */`
         float S=${o.size.toFixed(1)}; vec2 c=uFocus.xz; vec2 wp=c+mod(aO.xy*S-c+S*.5,S)-S*.5; vec4 A=texture2D(uMaskA,fieldUV(wp)), B=texture2D(uMaskB,fieldUV(wp));
         float r1=fract(aO.z*91.7+aO.w*13.), dist=length(wp-c);
-        float den=${grass ? 'A.g' : `A.b*step(${(o.thr ?? 0.5).toFixed(2)},vnoise(wp*${(o.freq ?? 0.06).toFixed(3)}+${(o.seed * 3.7).toFixed(1)}))*${(o.dens ?? 1).toFixed(2)}`};
+        float den=${grass ? 'A.g' : `A.b*step(${((o.thr ?? 0.5) - 0.07).toFixed(2)},vnoise(wp*${(o.freq ?? 0.06).toFixed(3)}+${(o.seed * 3.7).toFixed(1)}))*${(o.dens ?? 1.7).toFixed(2)}`};
         ${o.lav ? 'den=B.a*smoothstep(-.35,.25,sin(wp.y*3.5));' : ''}
         ${o.moon ? 'den=max(A.b*.05, A.b*smoothstep(46.,24.,length(wp-vec2(-128.,-98.)))*.8); den=max(den,A.b*.7*smoothstep(3.6,1.8,abs(A.a-.5)*0.+2.)*smoothstep(-120.,-190.,wp.y));' : ''}
         float mg=uMagic.w*smoothstep(uMagic.z,uMagic.z-9.,length(wp-uMagic.xy)); ${grass ? '' : 'den=max(den,A.g*mg*.55);'}
@@ -63,7 +63,7 @@ function fieldMesh(geo: THREE.BufferGeometry, o: F) {
         for(int i=0;i<2;i++){ vec3 pp=i==0?uPushA:uPushB; vec2 dd=wp-pp.xz; float q=length(dd); float f=smoothstep(.95,.1,q)*step(abs(pp.y-A.r),1.6); lp.xz+=normalize(dd+.001)*f*hh*1.1; lp.y*=1.-.62*f; }
         vec3 transformed=vec3(wp.x,A.r-.03,wp.y)+lp; vWp=transformed; vMac=vnoise(wp*.045); vBl=A.b; vGlow=${(o.glow ?? 0).toFixed(2)}+mg*.35;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vT,vGlow,vMac,vBl; varying vec3 vWp; uniform vec3 uSunDir,uSunCol; uniform float uNight,uSnow,uTime,uIndoor;')
-      .replace('#include <color_fragment>', grass ? `vec3 gb=mix(vec3(.07,.15,.03),vec3(.14,.21,.045),vMac), gt=mix(vec3(.27,.47,.1),vec3(.52,.62,.17),vMac); gt=mix(gt,vec3(.46,.36,.5),smoothstep(.45,.95,vBl)*.3); diffuseColor.rgb=mix(gb,gt,vT*vT*.75+vT*.25); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.85,.88,.96),uSnow*smoothstep(.25,.9,vT)*.85);` : 'diffuseColor.rgb*=vColor.rgb*(.7+.75*vT); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.88,.97),uSnow*.45*vT);')
+      .replace('#include <color_fragment>', grass ? `vec3 gb=mix(vec3(.10,.19,.07),vec3(.16,.24,.09),vMac), gt=mix(vec3(.31,.50,.19),vec3(.50,.62,.30),vMac); gt=mix(gt,vec3(.60,.47,.74),smoothstep(.2,.8,vBl)*.24); diffuseColor.rgb=mix(gb,gt,vT*vT*.75+vT*.25); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.85,.88,.96),uSnow*smoothstep(.25,.9,vT)*.85);` : 'diffuseColor.rgb*=vColor.rgb*(.7+.75*vT); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.88,.97),uSnow*.45*vT);')
       .replace('#include <emissivemap_fragment>', `{ vec3 vd=normalize(vWp-cameraPosition); float bk=pow(max(dot(vd,uSunDir),0.),3.)*smoothstep(-.02,.1,uSunDir.y); totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*bk*${grass ? '1.5*vT' : '1.1'}; totalEmissiveRadiance+=diffuseColor.rgb*vGlow*smoothstep(.45,1.,vT)*(uNight*2.6+.0)*(.8+.2*sin(uTime*1.4+vWp.x)); }`)
       // two-sided foliage should not go black on its back face
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal);');
@@ -76,7 +76,7 @@ export class Meadow {
   /** beds that only exist in one place are only drawn near that place */
   near(x: number, z: number) { const f = Math.hypot(x - 112, z - 222) < 215, n = Math.min(Math.hypot(x + 128, z + 98), Math.hypot(x + 165, z - 4)) < 75; for (const m of this.meshes) { const o = m.userData.o as F; if (o.lav) m.visible = f; else if (o.moon) m.visible = n; } }
   constructor(k: number) {
-    const add = (g: THREE.BufferGeometry, o: F) => { o.count = Math.floor(o.count * k); const m = fieldMesh(g, o); m.userData.o = o; this.meshes.push(m); this.group.add(m); };
+    const add = (g: THREE.BufferGeometry, o: F) => { o.count = Math.floor(o.count * (o.kind === 'grass' || o.lav ? k : Math.min(1.1, k * 1.05))); const m = fieldMesh(g, o); m.userData.o = o; this.meshes.push(m); this.group.add(m); };
     add(tuft(6, 0.4, 0.014, 0.16, 2), { size: 48, count: 36000, kind: 'grass', seed: 1 });
     add(tuft(4, 0.46, 0.034, 0.3, 2), { size: 210, inner: 24, count: 42000, kind: 'grass', seed: 2, scale: 1.25 });
     const far = (c1: number, c2: number, h: number) => { const m = new Mesher(); m.strip([[0, 0, 0], [0, h, 0]], [0.02, 0.015], [1, 0, 0], [G1, G2]); for (let i = 0; i < 4; i++) m.petal([0, h, 0], i * 1.57, 0.6, 0.14, 0.075, 0.5, C(c1), C(c2), 1, 0); return m.geo(); };

@@ -6,8 +6,8 @@ import { clamp, lerp, smooth } from '../core/noise';
 const K: [number, number, number, number, number, number, number][] = [
   [0, 0x0b1033, 0x2b2a5c, 0xb4c0f2, 0.95, 0.5, 1.25], [4.6, 0x111640, 0x3b3468, 0xb4c0f2, 0.8, 0.5, 1.25], [5.7, 0x35417e, 0xd99aa8, 0xffb088, 0.25, 0.65, 1.15],
   [6.5, 0x5578b8, 0xffc9a4, 0xffb77f, 2.2, 0.75, 1.05], [8.5, 0x3f7ccb, 0xd9e2ee, 0xffe6c4, 3.3, 0.85, 1.0], [12.5, 0x2f6fc6, 0xc9def0, 0xfff3df, 3.9, 0.95, 0.95],
-  [15.6, 0x3a72c0, 0xdcdde6, 0xffe9c6, 3.6, 0.9, 0.98], [17.0, 0x5272b4, 0xf5cfae, 0xffc27a, 3.4, 0.8, 1.02], [17.8, 0x5a5da6, 0xffae86, 0xff9a52, 2.6, 0.72, 1.08],
-  [18.4, 0x44438c, 0xe0979c, 0xff8d62, 0.5, 0.65, 1.15], [19.2, 0x232a66, 0x7f6aa0, 0xa9a9ff, 0.35, 0.6, 1.2], [20.5, 0x0f1540, 0x343069, 0xb4c0f2, 0.9, 0.52, 1.25], [24, 0x0b1033, 0x2b2a5c, 0xb4c0f2, 0.95, 0.5, 1.25],
+  [15.6, 0x3a72c0, 0xdcdde6, 0xffe9c6, 3.6, 0.9, 0.98], [17.0, 0x6480c4, 0xf9d2ca, 0xffd0a0, 3.3, 0.95, 1.04], [17.8, 0x6c66b8, 0xffb3b0, 0xffb088, 2.7, 0.95, 1.1],
+  [18.4, 0x514aa2, 0xec9fba, 0xff9c94, 0.7, 0.9, 1.2], [19.2, 0x2c2f74, 0x9478bc, 0xa9a9ff, 0.35, 0.6, 1.2], [20.5, 0x0f1540, 0x343069, 0xb4c0f2, 0.9, 0.52, 1.25], [24, 0x0b1033, 0x2b2a5c, 0xb4c0f2, 0.95, 0.5, 1.25],
 ];
 const c1 = new THREE.Color(), c2 = new THREE.Color();
 const SKY = /* glsl */`

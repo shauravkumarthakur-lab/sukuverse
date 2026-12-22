@@ -122,8 +122,8 @@ export function terrainMaterial() {
         float macro=vnoise(vW.xz*.045), mac2=vnoise(vW.xz*.31);
         vec4 d1=texture2D(uDetail,vW.xz*.21), d2=texture2D(uDetail,vW.xz*.037);
         // meadow
-        vec3 grass=mix(vec3(.085,.165,.035),vec3(.19,.25,.06),macro); grass=mix(grass,vec3(.23,.21,.09),smoothstep(.62,.95,mac2)*.35); grass*=.65+.7*d1.r;
-        grass=mix(grass,vec3(.3,.2,.42),smoothstep(.35,.9,A.b)*.2);
+        vec3 grass=mix(vec3(.11,.19,.07),vec3(.20,.27,.11),macro); grass=mix(grass,vec3(.23,.21,.09),smoothstep(.62,.95,mac2)*.35); grass*=.65+.7*d1.r;
+        grass=mix(grass,vec3(.36,.26,.50),smoothstep(.25,.85,A.b)*.26);
         vec3 soil=mix(vec3(.17,.11,.07),vec3(.28,.2,.13),d1.r);
         vec3 lavS=mix(vec3(.2,.13,.1),vec3(.26,.18,.33),.5);
         vec3 col=mix(soil,grass,smoothstep(.05,.45,max(A.g,.0)));
