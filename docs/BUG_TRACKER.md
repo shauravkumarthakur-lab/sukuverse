@@ -20,3 +20,4 @@
 | Castle hill is bare compared to the rest | small |
 | Leaves look like cut-outs up close | small |
 | Lanterns and lamps look faceted up close | small |
+| The "meet" browser test failed one of its 14 checks in 2 of 8 runs since 22 December; which one is not known. It passed 3 at once afterwards. Several of its checks use fixed waits, so timing is likely, but not proven | open |
