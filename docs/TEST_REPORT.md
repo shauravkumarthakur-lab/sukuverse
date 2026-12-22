@@ -10,6 +10,7 @@ Run them: `npm test` (server, seconds) and `npm run test:browser` (needs Playwri
 | Two people: make | 12 of 12 | painting, home, clothes, reasons, private draft, private photo |
 | Two people: away | 11 of 11 | drops, reconnect, offline message, time, weather, reload, absence |
 | Two people: love | 6 of 6 | shared spell, the spell for two, film skip |
+| First evening, no shortcuts | 6 of 6 | wrong password, sign-in, film, skip, world, owl |
 | Every screen, computer | 88 of 88 | opens, fits, no errors |
 | Every screen, phone size | 88 of 88 | opens, fits, finger-sized buttons |
 

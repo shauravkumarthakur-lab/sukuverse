@@ -9,7 +9,7 @@
 | Emotional finale, replayable | Pictures at eight moments; one real bug found and fixed |
 | Home with rooms, shared furniture, walls, lights | Tested: add, turn, repaint, persists |
 | Unicorn valley, herd, babies, riding, flight, room for two | Tested: ride, take-off, seen by the other. Room for two seen in the film |
-| 15 places on the map, plus 10 walk-in shops, sky islands and secrets | Pictures of 14 of the 15 places. Not photographed: the inside of each shop, every island |
+| 15 places on the map, plus 10 walk-in shops, sky islands and secrets | Pictures of all 15 places. Not photographed: the inside of each shop, every island |
 | Day, night, sunset, rain, purple rain, snow, petals | Tested: shared by both |
 | Christmas, both birthdays | Christmas and Sukriti's birthday photographed |
 | Train, boat, slides, pool, broom | Built. Rides were not played from start to finish |

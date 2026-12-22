@@ -48,3 +48,5 @@ Everything you two make lives in the `data` folder. Copy that folder to back it 
 ## More
 
 [What works and what doesn't](docs/FEATURE_CHECKLIST.md) · [Adding your own memories](docs/CONTENT_GUIDE.md) · [Tests](docs/TEST_REPORT.md) · [Next steps](docs/NEXT_STEPS.md)
+
+- [Pictures](docs/screenshots)

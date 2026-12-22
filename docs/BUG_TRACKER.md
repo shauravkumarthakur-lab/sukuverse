@@ -15,7 +15,7 @@
 ## Known
 | Issue | Weight |
 |---|---|
-| Scenes on *Desktop High* draw about 5–9 million triangles. Too heavy for many laptops; the default for them may need to be *Mobile High* | high, needs real devices |
+| Scenes on *Desktop High* draw about 5–9 million triangles. Too heavy for many laptops, so only computers with a strong graphics card start there. Everyone else starts on *Mobile High*, and is offered a lighter picture if it struggles | needs real devices |
 | The opening camera brushes through a blossom tree | small |
 | Castle hill is bare compared to the rest | small |
 | Leaves look like cut-outs up close | small |

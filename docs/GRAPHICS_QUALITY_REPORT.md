@@ -11,6 +11,6 @@
 | Draw calls | 150–730 |
 | Download | about 1.1 MB of code before compression, 2.3 MB in total with fonts |
 
-The world lowers its own resolution when frames drop, but it does not lower the level of detail by itself.
+The world lowers its own resolution when frames drop, and then offers a lighter picture level with one tap.
 
 **Mobile levels are probably still too heavy for older phones.** Start on *Mobile Eco*.
