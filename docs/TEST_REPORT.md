@@ -5,6 +5,7 @@ Run them: `npm test` (server, seconds) and `npm run test:browser` (needs Playwri
 | Suite | Result | Covers |
 |---|---|---|
 | Server | 15 of 15 | sign-in, limits, privacy, ownership, coins, games, media, export, erase |
+| Free hosting, kept world | 5 of 5 | disk wiped, sudden stop, two copies at once, storage trouble, wrong key |
 | Two people: meet | 14 of 14 | seeing, walking, chat, consent, hug, refusal, riding, flight, travel |
 | Two people: play | 11 of 11 | games, hidden choices, cooking, momos, shop, gift |
 | Two people: make | 12 of 12 | painting, home, clothes, reasons, private draft, private photo |

@@ -1,10 +1,10 @@
 # Putting Sukuverse on Render
 
-About $7.25 a month plus tax. You do the account, card and passwords. Nobody else needs to see them.
+**This is the paid version: about $7.25 a month plus tax.** For the free one, see [FREE_HOSTING.md](FREE_HOSTING.md). You do the account, card and passwords. Nobody else needs to see them.
 
 1. Go to **render.com** and sign up with **GitHub**. Stay on the free Hobby workspace: you pay only for this one service.
 2. Allow Render to see **only** the private `sukuverse` repository.
-3. **New → Blueprint**, then choose the repository. Render reads `render.yaml` and fills in the settings.
+3. **New → Blueprint**, then choose the repository. Set **Blueprint path** to `render-paid.yaml`. Render fills in the settings.
 4. It asks for `SUKU_PASS_SUKRITI` and `SUKU_PASS_SAURAV`. Type a different password for each, **10 characters or more**.
 5. Check it says Singapore, the $7 size and a 1 GB disk. Then approve. This is where payment starts.
 6. When it is live, open **Logs**. Copy the two **recovery codes** somewhere safe. They appear once, and logs vanish after 7 days.

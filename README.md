@@ -34,7 +34,8 @@ Open **http://localhost:4123** in Chrome, Edge or Safari. Keep the terminal open
 
 - **Same Wi-Fi:** the second person opens `http://<this computer's IP address>:4123`. Voice notes and installing as an app need https, so those two only work on the computer itself, or once hosted.
 - **Different cities, free:** run `npm run share` instead of `npm start`. It gives you a temporary https address to send. See [docs/SHARE_FROM_YOUR_COMPUTER.md](docs/SHARE_FROM_YOUR_COMPUTER.md).
-- **Different cities, always open:** host it for about $7.25 a month. See [docs/RENDER_STEPS.md](docs/RENDER_STEPS.md).
+- **Different cities, free and online:** see [docs/FREE_HOSTING.md](docs/FREE_HOSTING.md). It sleeps when nobody visits.
+- **Different cities, always awake:** host it for about $7.25 a month. See [docs/RENDER_STEPS.md](docs/RENDER_STEPS.md).
 
 ## Keys
 

@@ -1,0 +1,24 @@
+# The paid version ($7.25 a month), always awake, with its own disk. To use it, choose this file as the Blueprint path.
+services:
+  - type: web
+    name: sukuverse
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb # $7 a month
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node --disable-warning=ExperimentalWarning server/setup.mjs && exec node --disable-warning=ExperimentalWarning server/index.mjs
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # nothing changes online until someone presses Deploy
+    disk:
+      name: memories
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1 # $0.25 a month
+    envVars:
+      - key: SUKU_HTTPS
+        value: "1"
+      - key: SUKU_TRUST_PROXY
+        value: "1"
+      - key: SUKU_PASS_SUKRITI
+        sync: false
+      - key: SUKU_PASS_SAURAV
+        sync: false

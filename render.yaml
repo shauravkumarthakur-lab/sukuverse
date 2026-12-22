@@ -1,23 +1,23 @@
-# Render reads this file and fills in every setting. You only type the two passwords.
+# Free: Render runs the world, a private Supabase bucket keeps the memories. No disk, no monthly cost.
 services:
   - type: web
     name: sukuverse
     runtime: node
     region: singapore
-    plan: 0.5c-512mb # $7 a month
+    plan: free
     buildCommand: npm ci --include=dev && npm run build
-    startCommand: node --disable-warning=ExperimentalWarning server/setup.mjs && exec node --disable-warning=ExperimentalWarning server/index.mjs
+    startCommand: exec node --disable-warning=ExperimentalWarning server/cloud.mjs
     healthCheckPath: /api/health
     autoDeployTrigger: "off" # nothing changes online until someone presses Deploy
-    disk:
-      name: memories
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1 # $0.25 a month
     envVars:
       - key: SUKU_HTTPS
         value: "1"
       - key: SUKU_TRUST_PROXY
         value: "1"
+      - key: SUKU_KEEP_URL # the Supabase project address
+        sync: false
+      - key: SUKU_KEEP_KEY # the Supabase secret key, sb_secret_...
+        sync: false
       - key: SUKU_PASS_SUKRITI
         sync: false
       - key: SUKU_PASS_SAURAV

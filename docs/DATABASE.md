@@ -11,4 +11,6 @@ SQLite, in `data/`. Changes to the structure are applied in order at start-up (`
 | `media` | who owns each uploaded file. Files sit in `data/media` and open only with a signed, expiring link and a session |
 | `ledger` | Suku Coins, which are pretend |
 
+On free hosting, `server/keep.mjs` keeps a copy of this database, its key and the media files in a private Supabase bucket.
+
 Settings has export (everything you can see, as a file) and erase (your account and what you made).
