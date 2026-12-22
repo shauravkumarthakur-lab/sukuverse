@@ -21,4 +21,4 @@ const hp = (p, salt) => scryptSync(p.normalize('NFKC'), Buffer.from(salt, 'hex')
 export const code = () => randomBytes(10).toString('hex').match(/.{4}/g).join('-');
 export function setUser(id, name, pass) { const salt = randomBytes(16).toString('hex'), rec = code(); db.prepare('INSERT INTO users VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET salt=excluded.salt, hash=excluded.hash, recovery=excluded.recovery').run(id, name, salt, hp(pass, salt).toString('hex'), sha(rec), Date.now()); db.prepare('DELETE FROM sessions WHERE user=?').run(id); return rec; }
 export const user = (id) => db.prepare('SELECT * FROM users WHERE id=?').get(id);
-export function checkPass(id, pass) { const u = user(id); const h = hp(String(pass), u?.salt ?? '00'.repeat(16)); return !!u && timingSafeEqual(h, Buffer.from(u.hash, 'hex')); }
+export function checkPass(id, pass) { const u = user(id); if (!u) return false; const h = hp(String(pass), u.salt); return timingSafeEqual(h, Buffer.from(u.hash, 'hex')); }

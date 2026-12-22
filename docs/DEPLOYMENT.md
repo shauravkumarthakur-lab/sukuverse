@@ -1,8 +1,10 @@
 # Putting it online
 
-**Status: not deployed. This needs Saurav's approval, and it will probably cost a few dollars a month.**
+**Status: prepared for Render, not deployed. Saurav starts it and pays for it.**
 
 It is one always-running program with a folder of private files. So it needs a host with (1) a server that stays on, (2) a **persistent disk**, (3) https. A small virtual server, or a container host with a volume, fits. **Vercel, Netlify and GitHub Pages do not**: they cannot keep a live connection and a disk.
+
+**Chosen: Render. Follow [RENDER_STEPS.md](RENDER_STEPS.md).** The rest of this page is for other hosts.
 
 With the included `Dockerfile`:
 
