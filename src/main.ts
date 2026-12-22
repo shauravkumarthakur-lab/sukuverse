@@ -1,0 +1,19 @@
+import '@fontsource/cormorant/500.css'; import '@fontsource/cormorant/600.css'; import '@fontsource/cormorant/500-italic.css'; import '@fontsource/nunito-sans/500.css'; import '@fontsource/nunito-sans/700.css'; import '@fontsource/la-belle-aurore/400.css';
+import './ui/style.css';
+import { net } from './net';
+import { audio } from './audio';
+import { gate, loader } from './ui/gate';
+import { startHud } from './ui/hud';
+import { opening } from './ui/film';
+import { game, isPhone } from './game/game';
+import { toast } from './ui/ui';
+import './acts/index';
+import { arrive } from './acts/index';
+async function start() {
+  if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  try { await net.load(); } catch { await gate(); await net.load(); } net.connect(); const L = loader(); const P = net.mine('prefs'); Object.assign(audio.vol, P.vol ?? {}); addEventListener('pointerdown', () => audio.start(), { once: true });
+  const mem = (navigator as any).deviceMemory ?? 8, q = new URLSearchParams(location.search).get('q') ?? localStorage.getItem('suku:quality') ?? (isPhone() ? (mem <= 4 ? 'eco' : 'mobile') : 'high');
+  try { await document.fonts.ready; await game.boot(document.getElementById('world') as HTMLCanvasElement, q, L.set); } catch (e) { console.error(e); L.fail('This device couldn’t open the world. An up-to-date Chrome, Edge, Safari or Firefox with hardware graphics should.'); return; }
+  startHud(); const quick = new URLSearchParams(location.search).has('quick'); if (quick) { game.autoQ = false; game.scaleDyn = +(new URLSearchParams(location.search).get('scale') ?? 1); game.resize(); } game.pipe.fade = 1; game.start(); L.done(); if (!P.opened && !quick) { await opening(); net.setMine('prefs', 'opened', net.now()); } else { if (!net.online && !net.doc('world').time) game.setHour(17); await game.fade(0, 1.4); } arrive(); (window as any).ready = true; void toast;
+}
+start();

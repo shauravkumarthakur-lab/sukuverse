@@ -73,13 +73,15 @@ function fieldMesh(geo: THREE.BufferGeometry, o: F) {
 }
 export class Meadow {
   group = new THREE.Group(); meshes: THREE.Mesh[] = [];
+  /** beds that only exist in one place are only drawn near that place */
+  near(x: number, z: number) { const f = Math.hypot(x - 112, z - 222) < 215, n = Math.min(Math.hypot(x + 128, z + 98), Math.hypot(x + 165, z - 4)) < 75; for (const m of this.meshes) { const o = m.userData.o as F; if (o.lav) m.visible = f; else if (o.moon) m.visible = n; } }
   constructor(k: number) {
-    const add = (g: THREE.BufferGeometry, o: F) => { o.count = Math.floor(o.count * k); const m = fieldMesh(g, o); this.meshes.push(m); this.group.add(m); };
-    add(tuft(6, 0.4, 0.013, 0.16, 3), { size: 52, count: 46000, kind: 'grass', seed: 1 });
+    const add = (g: THREE.BufferGeometry, o: F) => { o.count = Math.floor(o.count * k); const m = fieldMesh(g, o); m.userData.o = o; this.meshes.push(m); this.group.add(m); };
+    add(tuft(6, 0.4, 0.014, 0.16, 2), { size: 48, count: 36000, kind: 'grass', seed: 1 });
     add(tuft(4, 0.46, 0.034, 0.3, 2), { size: 210, inner: 24, count: 42000, kind: 'grass', seed: 2, scale: 1.25 });
     const far = (c1: number, c2: number, h: number) => { const m = new Mesher(); m.strip([[0, 0, 0], [0, h, 0]], [0.02, 0.015], [1, 0, 0], [G1, G2]); for (let i = 0; i < 4; i++) m.petal([0, h, 0], i * 1.57, 0.6, 0.14, 0.075, 0.5, C(c1), C(c2), 1, 0); return m.geo(); };
     const near = 46, S = SPECIES, fl = (n: string, seed: number, count: number, x: Partial<F> = {}) => add(S[n](), { size: near, kind: 'flower', seed, count, ...x });
-    fl('lavender', 11, 5200, { thr: 0.42, scale: 1.3 }); add(S.bush(), { size: 64, kind: 'flower', seed: 31, count: 17000, lav: true, scale: 1.1 }); add(far(0x6d49b8, 0xbb9cf8, 0.45), { size: 170, inner: 30, kind: 'flower', seed: 32, count: 26000, lav: true, scale: 1.7 }); fl('tulip', 12, 2100, { thr: 0.6, freq: 0.09 }); fl('rose', 13, 1500, { thr: 0.64, freq: 0.11 }); fl('iris', 14, 1900, { thr: 0.6, freq: 0.08 }); fl('hydrangea', 15, 700, { thr: 0.68, freq: 0.13, scale: 1.25 }); fl('violet', 16, 3400, { thr: 0.5, freq: 0.1 }); fl('daisy', 17, 2600, { thr: 0.55, freq: 0.07, dens: 0.7 }); fl('moonflower', 18, 1500, { moon: true, glow: 1, scale: 1.1 });
+    fl('lavender', 11, 3600, { thr: 0.42, scale: 1.3 }); add(S.bush(), { size: 64, kind: 'flower', seed: 31, count: 6200, lav: true, scale: 1.45 }); add(far(0x6d49b8, 0xbb9cf8, 0.45), { size: 170, inner: 30, kind: 'flower', seed: 32, count: 26000, lav: true, scale: 1.7 }); fl('tulip', 12, 2100, { thr: 0.6, freq: 0.09 }); fl('rose', 13, 1500, { thr: 0.64, freq: 0.11 }); fl('iris', 14, 1900, { thr: 0.6, freq: 0.08 }); fl('hydrangea', 15, 700, { thr: 0.68, freq: 0.13, scale: 1.25 }); fl('violet', 16, 3400, { thr: 0.5, freq: 0.1 }); fl('daisy', 17, 2600, { thr: 0.55, freq: 0.07, dens: 0.7 }); fl('moonflower', 18, 1500, { moon: true, glow: 1, scale: 1.1 });
     // far flowers: simpler shapes, same colours, so hillsides stay purple to the horizon
     add(far(0x5b3c99, 0xa98be6, 0.4), { size: 230, inner: 21, count: 26000, kind: 'flower', seed: 21, thr: 0.42, scale: 1.25, freq: 0.06 }); add(far(0x7a3fb0, 0xc9a2f0, 0.38), { size: 230, inner: 21, count: 15000, kind: 'flower', seed: 22, thr: 0.55, scale: 1.2, freq: 0.08 }); add(far(0xfff2e0, 0xffffff, 0.3), { size: 170, inner: 21, count: 6000, kind: 'flower', seed: 23, thr: 0.6, freq: 0.07 });
   }
