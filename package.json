@@ -1,0 +1,31 @@
+{
+  "name": "sukuverse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A private little universe for two.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "setup": "node --disable-warning=ExperimentalWarning server/setup.mjs",
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/server.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant": "^5.3.1",
+    "@fontsource/la-belle-aurore": "^5.3.1",
+    "@fontsource/nunito-sans": "^5.3.1",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

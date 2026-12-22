@@ -1,0 +1,4 @@
+// usage: node tests/lab.mjs out.png "query" [js]
+import { chromium } from 'playwright'; const [, , out, qs = '', js = '', size = '1280x720'] = process.argv; const [w, h] = size.split('x').map(Number);
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('console', (m) => console.log(m.text().slice(0, 900))); p.on('pageerror', (e) => console.log('ERR', e.message));
+await p.goto(`http://localhost:5173/${qs.startsWith('/') ? qs.slice(1) : 'lab.html?' + qs}`); await p.waitForFunction('window.ready', null, { timeout: 240000 }).catch((e) => console.log(e.message)); let i = 0; for (const j of js ? js.split('@@') : ['']) { if (j) await p.evaluate(j); await p.screenshot({ path: out.replace('.png', js.includes('@@') ? `-${i++}.png` : '.png'), timeout: 120000 }); } await b.close();

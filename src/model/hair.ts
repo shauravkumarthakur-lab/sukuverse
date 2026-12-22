@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { U } from '../core/uniforms';
+// Hair is built from tapered, slightly flattened locks. Each lock is skinned near its root and flows in the wind toward its tip.
+export type Lock = { pts: THREE.Vector3[]; w: number; flat?: number; root: THREE.Color; tip: THREE.Color; bones: (t: number, p: THREE.Vector3) => [number, number, number]; free?: number; seed: number; out?: THREE.Vector3; ring?: number };
+export function buildLocks(locks: Lock[]) {
+  const pos: number[] = [], nor: number[] = [], col: number[] = [], si: number[] = [], sw: number[] = [], fl: number[] = [], idx: number[] = [], S = 9, c = new THREE.Color();
+  for (const L of locks) { const R = L.ring ?? 6, cv = new THREE.CatmullRomCurve3(L.pts), b0 = pos.length / 3; let prev = L.out?.clone() ?? new THREE.Vector3(0, 0, 1);
+    for (let i = 0; i <= S; i++) { const t = i / S, p = cv.getPoint(t), tg = cv.getTangent(t), n = prev.clone().addScaledVector(tg, -prev.dot(tg)).normalize(), s = new THREE.Vector3().crossVectors(tg, n).normalize(); prev = n; const w = L.w * (t < 0.12 ? 0.55 + t * 3.75 : 1) * Math.pow(1 - Math.pow(t, 2.6), 0.8), h = w * (L.flat ?? 0.5); const [ba, bb, mx] = L.bones(t, p);
+      for (let k = 0; k < R; k++) { const a = (k / R) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); pos.push(p.x + s.x * ca * w + n.x * sa * h, p.y + s.y * ca * w + n.y * sa * h, p.z + s.z * ca * w + n.z * sa * h); const q = s.clone().multiplyScalar(ca * (L.flat ?? 0.5)).addScaledVector(n, sa).normalize(); nor.push(q.x, q.y, q.z); c.copy(L.root).lerp(L.tip, t).multiplyScalar(0.78 + 0.3 * Math.max(0, sa) + 0.1 * Math.sin(L.seed * 9 + t * 3)); col.push(c.r, c.g, c.b); si.push(ba, bb, 0, 0); sw.push(1 - mx, mx, 0, 0); fl.push(t * t * (L.free ?? 1), L.seed); }
+      if (i) for (let k = 0; k < R; k++) { const a = b0 + (i - 1) * R + k, b = b0 + (i - 1) * R + ((k + 1) % R); idx.push(a, b, a + R, b, b + R, a + R); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setAttribute('aFlow', new THREE.Float32BufferAttribute(fl, 2)); g.setIndex(idx); return g;
+}
+export function hairMaterial(o: { rainbow?: boolean; glow?: number; amp?: number; rough?: number } = {}) {
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: o.rough ?? 0.42, sheen: 0.6, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xffe6f5), ...(o.rainbow ? { iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessMinimum: 200, iridescenceThicknessMaximum: 700 } : {}) }); const mv = { value: new THREE.Vector3() }; m.userData.move = mv;
+  m.onBeforeCompile = (s) => { s.uniforms.uTime = U.uTime; s.uniforms.uWind = U.uWind; s.uniforms.uNight = U.uNight; s.uniforms.uMove = mv; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFlow; uniform float uTime,uWind; uniform vec3 uMove; varying float vF;').replace('#include <begin_vertex>', `#include <begin_vertex>\n vF=aFlow.x; { float a=uTime*2.1+aFlow.y*7.; float k=aFlow.x*${(o.amp ?? 0.09).toFixed(3)}; transformed.x+=(sin(a)+.5*sin(a*2.3+position.y*5.))*k*(.5+uWind); transformed.z+=cos(a*.9+position.y*3.)*k*.6*(.5+uWind); transformed+=uMove*aFlow.x; }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vF; uniform float uNight,uTime;').replace('#include <emissivemap_fragment>', `totalEmissiveRadiance+=diffuseColor.rgb*(.06+${(o.glow ?? 0).toFixed(2)}*(.25+uNight)*(.4+vF));`); };
+  m.customProgramCacheKey = () => 'hair' + JSON.stringify(o); return m;
+}
+export { mergeGeometries };
+export function eyeTexture(iris: string, dark: string, o: { style?: 'human' | 'animal' } = {}) {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d')!, h = o.style !== 'animal'; const r = h ? 62 : 104; x.fillStyle = h ? '#fbf6f4' : dark; x.fillRect(0, 0, S, S); if (h) { const g = x.createRadialGradient(128, 128, 50, 128, 128, 130); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(160,110,120,.5)'); x.fillStyle = g; x.fillRect(0, 0, S, S); }
+  const g = x.createRadialGradient(128, 142, 6, 128, 128, r); g.addColorStop(0, iris); g.addColorStop(0.55, iris); g.addColorStop(0.86, dark); g.addColorStop(1, '#120a12'); x.fillStyle = g; x.beginPath(); x.arc(128, 128, r, 0, 7); x.fill();
+  x.save(); x.beginPath(); x.arc(128, 128, r * 0.93, 0, 7); x.clip(); for (let i = 0; i < 90; i++) { const a = i * 0.07 * 1.0 + (i % 3) * 0.02; x.strokeStyle = i % 2 ? 'rgba(255,230,200,.16)' : 'rgba(0,0,0,.14)'; x.lineWidth = 2; x.beginPath(); x.moveTo(128 + Math.cos(a) * r * 0.4, 128 + Math.sin(a) * r * 0.4); x.lineTo(128 + Math.cos(a) * r * 0.9, 128 + Math.sin(a) * r * 0.9); x.stroke(); } x.restore();
+  x.fillStyle = '#0a0509'; x.beginPath(); if (h) x.arc(128, 128, r * 0.47, 0, 7); else x.ellipse(128, 128, r * 0.62, r * 0.5, 0, 0, 7); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.96)'; x.beginPath(); x.ellipse(128 - r * 0.32, 128 - r * 0.38, r * 0.23, r * 0.27, -0.4, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.arc(128 + r * 0.36, 128 + r * 0.36, r * 0.12, 0, 7); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+/** eyeball whose local +z carries the iris */
+export function eyeGeo(r: number, sy = 1) { const g = new THREE.SphereGeometry(r, 24, 18), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getZ(i) > 0 ? 0.5 + (p.getX(i) / r) * 0.5 : 0.02, p.getZ(i) > 0 ? 0.5 + (p.getY(i) / r) * 0.5 : 0.02); g.scale(1, sy, 1); return g; }
