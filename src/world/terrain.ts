@@ -83,9 +83,8 @@ export function buildFields() {
       if (p.id === 'field') { lav = smooth(p.r + 10, p.r - 2, q) * (1 - path) * smooth(3, 5, q); f = lerp(f, 0, lav); g *= 1 - lav * 0.35; }
       if (p.id === 'valley') f = Math.max(f, g * smooth(105, 50, q) * 0.85);
       if (p.id === 'moon' || p.id === 'garden') f = Math.max(f, g * smooth(p.r * 1.5, p.r, q) * 0.8);
-      if (p.id === 'momo' || p.id === 'station') { const s = smooth(p.r * 0.9, p.r * 0.62, q); g *= 1 - s; f *= 1 - s; }
+      if (p.id === 'momo') { const s = smooth(p.r + 2, p.r - 1, q); g *= 1 - s; f *= 1 - s; }
       if (p.id === 'castle') { const s = smooth(56, 48, Math.max(Math.abs(x - p.x), Math.abs(z - p.z))); g *= 1 - s; f *= 1 - s; }
-      if (p.id === 'home') { const s = Math.abs(x - p.x) < 11.5 && Math.abs(z - p.z + 2) < 9.5 ? 1 : 0; g *= 1 - s; f *= 1 - s; }
     }
     maskA[k] = toHalf(h); maskA[k + 1] = toHalf(g); maskA[k + 2] = toHalf(f); maskA[k + 3] = toHalf(path);
     maskB[k] = sand * 255; maskB[k + 1] = clamp(snow) * 255; maskB[k + 2] = rock * 255; maskB[k + 3] = lav * 255;
@@ -93,6 +92,10 @@ export function buildFields() {
   const A = new THREE.DataTexture(maskA, N, N, THREE.RGBAFormat, THREE.HalfFloatType), B = new THREE.DataTexture(maskB, N, N, THREE.RGBAFormat);
   for (const t of [A, B]) { t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; }
   U.uMaskA.value = A; U.uMaskB.value = B; U.uDetail.value = detailTexture();
+}
+/** no grass through floorboards */
+export function clearGrass(rects: { x: number; z: number; hx: number; hz: number; c: number; s: number; y: number }[]) {
+  const zero = toHalf(0); for (const r of rects) { const R = Math.hypot(r.hx, r.hz) + 2; if (r.y > heightAt(r.x, r.z) + 1.6) continue; for (let z = r.z - R; z <= r.z + R; z += CELL) for (let x = r.x - R; x <= r.x + R; x += CELL) { const i = Math.round((x + SIZE / 2) / CELL), j = Math.round((z + SIZE / 2) / CELL), X = i * CELL - SIZE / 2 - r.x, Z = j * CELL - SIZE / 2 - r.z; if (i < 0 || j < 0 || i >= N || j >= N) continue; if (Math.abs(X * r.c - Z * r.s) < r.hx + 0.95 && Math.abs(X * r.s + Z * r.c) < r.hz + 0.95) { maskA[(j * N + i) * 4 + 1] = zero; maskA[(j * N + i) * 4 + 2] = zero; } } } U.uMaskA.value!.needsUpdate = true;
 }
 const read = (arr: Uint8Array, x: number, z: number, c: number) => { const i = clamp(Math.round((x + SIZE / 2) / CELL), 0, N - 1), j = clamp(Math.round((z + SIZE / 2) / CELL), 0, N - 1); return arr[(j * N + i) * 4 + c] / 255; };
 export const sandAt = (x: number, z: number) => read(maskB, x, z, 0); export const snowAt = (x: number, z: number) => read(maskB, x, z, 1);

@@ -12,6 +12,9 @@ export const PLACES: Place[] = [
   { id: 'field', name: 'Infinity Flower Field', x: 112, z: 222, yaw: 0, r: 58, h: 6, blurb: 'One bench in the middle of forever.', music: 'garden', icon: 'field' },
   { id: 'castle', name: 'The Lavender Castle', x: -70, z: -292, yaw: 0, r: 72, h: 54, blurb: 'The Lavender School of Magic.', music: 'castle', icon: 'castle' },
   { id: 'christmas', name: 'Christmas Village', x: 250, z: -178, yaw: 0, r: 42, h: 26, blurb: 'It is always the twenty-fourth here.', music: 'christmas', icon: 'snow' },
+  { id: 'water', name: 'Splash Lagoon', x: -262, z: 134, yaw: 0, r: 30, h: 7, blurb: 'Two slides, one pool, zero dignity.', music: 'beach', icon: 'slide' },
+  { id: 'baby', name: 'Baby World', x: -214, z: 176, yaw: 0, r: 22, h: 8, blurb: 'Everything here is much too big. That is the point.', music: 'baby', icon: 'baby' },
+  { id: 'museum', name: 'The Memory Museum', x: -122, z: 122, yaw: 0, r: 17, h: 7, blurb: 'Empty frames, waiting for what is real.', music: 'museum', icon: 'frame' },
   { id: 'moon', name: 'The Moon Garden', x: -128, z: -98, yaw: 0, r: 28, h: 6, blurb: 'Flowers that only wake up at night.', music: 'moon', icon: 'moon' },
 ];
 export const place = (id: string) => PLACES.find((p) => p.id === id)!;
@@ -22,6 +25,6 @@ export const PATHS = [
   [[-165, 60], [-165, 20]], [[-190, 78], [-250, 72], [-318, 62]],
   [[38, 34], [74, -8], [126, -46], [160, -58]], [[122, 112], [168, 84], [205, 60]],
   [[124, 126], [112, 168], [112, 222]], [[-62, 42], [-104, -22], [-128, -84], [-112, -150], [-74, -200], [-70, -262]],
-  [[168, -62], [205, -118], [240, -160]], [[-62, 42], [-78, 100], [-76, 124]],
+  [[168, -62], [205, -118], [240, -160]], [[-62, 42], [-78, 100], [-76, 124]], [[-120, 84], [-122, 108]], [[-250, 72], [-262, 108]], [[-250, 72], [-222, 120], [-214, 158]],
 ];
 export const BRIDGE = { x: -6, z: 25, yaw: -0.38, len: 34, w: 5 };
