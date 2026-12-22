@@ -56,3 +56,4 @@ hr{border:0;border-top:1.5px solid var(--line);margin:4px 0;width:100%}.empty{pa
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #ui.sit .hud{opacity:0;pointer-events:none;transition:opacity .8s}#ui.sit .hud *{pointer-events:none!important}
+.row>.tabs{flex:0 1 auto;min-width:0;max-width:100%}
