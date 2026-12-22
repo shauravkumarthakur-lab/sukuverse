@@ -17,3 +17,17 @@ Run **one** copy only. Two copies would be two different worlds.
 The `Dockerfile` has been written but not built or run: this workspace had no container engine running.
 
 Before going public: use long passwords, back up `/data`, and remember that whoever controls the host can read that disk. Content is private to two accounts, but it is not end-to-end encrypted.
+
+## Options compared (22 December 2026, before tax)
+
+Measured need: about 64 MB of memory with two people connected, so the smallest size of any host is enough.
+
+| | Monthly | Nearest server | Backups |
+|---|---|---|---|
+| **Render** Starter + 1 GB disk (recommended) | $7.25 | Singapore | automatic, daily, kept 7 days |
+| Railway Hobby | $5 | not confirmed | can be scheduled; not confirmed for this plan |
+| Fly.io 512 MB + 1 GB | about $4–5 | Mumbai price not confirmed | not checked |
+| DigitalOcean 1 GB + weekly backup | $7.20 | Bangalore | weekly; you maintain the server yourself |
+| Cloudflare quick tunnel from your own computer | $0 | your computer | none; address changes, computer must stay on |
+
+On Railway also set `RAILWAY_RUN_UID=0`, or the program cannot write to its disk. Check the same thing on any host at the first start.
