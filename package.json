@@ -13,6 +13,7 @@
     "check": "tsc --noEmit",
     "setup": "node --disable-warning=ExperimentalWarning server/setup.mjs",
     "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "share": "node --disable-warning=ExperimentalWarning server/share.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test tests/server.test.mjs",
     "test:browser": "node tests/browser.mjs"
   },
